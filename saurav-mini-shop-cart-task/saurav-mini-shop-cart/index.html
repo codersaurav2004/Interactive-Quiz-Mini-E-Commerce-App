@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A demo mini shop with a working cart and checkout preview.">
+  <title>Northstar — Mini Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-symbol">✳</span> northstar</a>
+    <button id="cart-button" class="cart-button" type="button" aria-label="Open shopping cart">
+      <span aria-hidden="true">Bag</span><span id="cart-count" class="cart-count">0</span>
+    </button>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <p class="eyebrow">THE EVERYDAY EDIT</p>
+      <h1>Good things.<br><span>Thoughtfully picked.</span></h1>
+      <p>Useful little upgrades for your everyday routine.</p>
+    </section>
+
+    <section class="shop-layout" aria-label="Shop products and cart">
+      <div class="products-area">
+        <div class="section-heading"><h2>Featured products</h2><span id="product-count">6 items</span></div>
+        <div id="product-grid" class="product-grid"></div>
+      </div>
+
+      <aside class="cart-panel" aria-label="Shopping cart">
+        <div class="cart-heading"><h2>Your bag</h2><span id="cart-label">0 items</span></div>
+        <div id="cart-items" class="cart-items"></div>
+        <p id="empty-cart" class="empty-cart">Your bag is empty. Add something you love.</p>
+        <div class="cart-summary">
+          <div><span>Subtotal</span><strong id="cart-subtotal">$0.00</strong></div>
+          <div><span>Shipping</span><strong id="shipping-cost">Calculated at checkout</strong></div>
+          <div class="total-line"><span>Total</span><strong id="cart-total">$0.00</strong></div>
+        </div>
+        <button id="checkout-button" class="checkout-button" type="button" disabled>Preview checkout <span>→</span></button>
+        <p class="demo-note">Demo shop · No payment is collected</p>
+      </aside>
+    </section>
+  </main>
+
+  <div id="checkout-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="close-modal" class="close-button" type="button" aria-label="Close checkout preview">×</button>
+      <p class="eyebrow">ORDER SUMMARY</p>
+      <h2 id="modal-title">Your checkout preview</h2>
+      <p class="modal-copy">Here’s what your demo order looks like.</p>
+      <div id="modal-items" class="modal-items"></div>
+      <div class="modal-total"><span>Estimated total</span><strong id="modal-total">$0.00</strong></div>
+      <p class="safe-note">This is a practice project. No card details or personal payment information are requested.</p>
+      <button id="done-button" class="checkout-button" type="button">Looks good</button>
+    </section>
+  </div>
+</body>
+</html>
